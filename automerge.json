@@ -1,0 +1,23 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "default plus Automerge fuer die Routine-Gruppe. Nur fuer Repos, deren CI auch bei pull_request laeuft - sonst merged Renovate ungetestet.",
+  "extends": ["github>xenofex7/renovate-config"],
+  "lockFileMaintenance": {
+    "automerge": true
+  },
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["patch", "minor", "pin", "digest"],
+      "automerge": true
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "automerge": true
+    },
+    {
+      "description": "Majors bleiben auch hier manuell.",
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    }
+  ]
+}

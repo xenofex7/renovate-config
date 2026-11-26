@@ -1,0 +1,52 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Geteilte Policy: patch und minor gesammelt in einem PR pro Woche, Majors warten auf dem Dependency Dashboard. Kein Automerge - dafuer das Preset 'automerge' verwenden, das PR-CI voraussetzt.",
+  "extends": [
+    "config:recommended",
+    ":semanticCommitsDisabled",
+    ":rebaseStalePrs"
+  ],
+  "timezone": "Europe/Zurich",
+  "schedule": ["* 0-5 * * 1"],
+  "prConcurrentLimit": 3,
+  "prHourlyLimit": 2,
+  "platformAutomerge": false,
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": ["security"],
+    "automerge": false
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* 0-5 1 * *"]
+  },
+  "packageRules": [
+    {
+      "description": "Routine: alle patch- und minor-Updates aller Manager in einem PR pro Woche.",
+      "matchUpdateTypes": ["patch", "minor", "pin", "digest"],
+      "groupName": "routine",
+      "groupSlug": "routine"
+    },
+    {
+      "description": "Majors oeffnen keinen PR von selbst, sondern warten als Checkbox auf dem Dependency Dashboard. Abgearbeitet wird einzeln mit /update-deps.",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "GitHub Actions in einem eigenen PR, inklusive Majors: der Workflow-Lauf ist hier der Test.",
+      "matchManagers": ["github-actions"],
+      "groupName": "github-actions",
+      "groupSlug": "gha",
+      "dependencyDashboardApproval": false
+    },
+    {
+      "description": "Base-Image-Majors bleiben manuell. Ein Wechsel der Node- oder Python-Linie ist eine Migration, kein Update.",
+      "matchManagers": ["dockerfile", "docker-compose"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}
