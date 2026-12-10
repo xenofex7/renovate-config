@@ -4,7 +4,8 @@
   "extends": [
     "config:recommended",
     ":semanticCommitsDisabled",
-    ":rebaseStalePrs"
+    ":rebaseStalePrs",
+    "helpers:pinGitHubActionDigests"
   ],
   "timezone": "Europe/Zurich",
   "schedule": ["* 0-5 * * 1"],
