@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Geteilte Policy: patch und minor gesammelt in einem PR pro Woche, Majors warten auf dem Dependency Dashboard. Kein Automerge - dafuer das Preset 'automerge' verwenden, das PR-CI voraussetzt.",
+  "description": "Geteilte Policy: patch und minor gesammelt in einem PR, Majors warten auf dem Dependency Dashboard. Kein Automerge - dafuer das Preset 'automerge' verwenden, das PR-CI voraussetzt.",
   "extends": [
     "config:recommended",
     ":semanticCommitsDisabled",
@@ -8,7 +8,6 @@
     "helpers:pinGitHubActionDigests"
   ],
   "timezone": "Europe/Zurich",
-  "schedule": ["* 0-5 * * 1"],
   "prConcurrentLimit": 3,
   "prHourlyLimit": 2,
   "platformAutomerge": false,
@@ -22,11 +21,11 @@
   },
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["* 0-5 1 * *"]
+    "schedule": ["* * 1 * *"]
   },
   "packageRules": [
     {
-      "description": "Routine: alle patch- und minor-Updates aller Manager in einem PR pro Woche.",
+      "description": "Routine: alle patch- und minor-Updates aller Manager in einem PR.",
       "matchUpdateTypes": ["patch", "minor", "pin", "digest"],
       "groupName": "routine",
       "groupSlug": "routine"
