@@ -43,6 +43,11 @@
       "dependencyDashboardApproval": false
     },
     {
+      "description": "Kein Puffer fuer Pins (halten nur fest, was schon laeuft) und Lockfile-Pflege (kein Release-Datum, PR hinge dauerhaft).",
+      "matchUpdateTypes": ["pinDigest", "lockFileMaintenance"],
+      "minimumReleaseAge": null
+    },
+    {
       "description": "Base-Image-Majors bleiben manuell. Ein Wechsel der Node- oder Python-Linie ist eine Migration, kein Update.",
       "matchManagers": ["dockerfile", "docker-compose"],
       "matchUpdateTypes": ["major"],
