@@ -4,13 +4,13 @@
   "extends": [
     "config:recommended",
     ":semanticCommitsDisabled",
-    ":rebaseStalePrs",
     "helpers:pinGitHubActionDigests"
   ],
   "timezone": "Europe/Zurich",
   "prConcurrentLimit": 3,
   "prHourlyLimit": 2,
   "platformAutomerge": false,
+  "rebaseWhen": "conflicted",
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
   "osvVulnerabilityAlerts": true,
